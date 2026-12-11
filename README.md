@@ -1,30 +1,50 @@
-<div align="center">
+![An illustrated pocket ledger, coins and pencil on an indigo desk](docs/artwork/cover.webp)
 
-<img src="docs/fintrack-banner.svg" width="100%" alt="FinTrack — Your finances, in focus"/>
+# FinTrack
 
-# FinTrack · Premium Expense Tracker
+An offline-first Flutter expense journal for rupees. Add an expense, edit its category, and see the dashboard and monthly summaries update from the same saved records. Amounts stay in integer paise from entry to aggregation.
 
-**A thoughtfully designed, offline-first personal expense tracker built with Flutter.**
+[App screenshots](#app-preview) · [Try the currency example](#follow-the-money) · [Engineering guide](ENGINEERING_GUIDE.md) · [Flutter checks](.github/workflows/flutter-quality.yml)
 
-<p>
-  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Mobile%20%26%20Web-02569B?logo=flutter&logoColor=white"/>
-  <img alt="Dart" src="https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white"/>
-  <img alt="Provider" src="https://img.shields.io/badge/State-Provider-8B5CF6"/>
-  <img alt="Local first" src="https://img.shields.io/badge/Storage-Local%20First-0F766E"/>
-  <a href="https://github.com/svsramakrishnanaidu-rgb/fin-tracker/actions/workflows/flutter-quality.yml"><img alt="Flutter quality checks" src="https://github.com/svsramakrishnanaidu-rgb/fin-tracker/actions/workflows/flutter-quality.yml/badge.svg"/></a>
-</p>
+## What happens when you tap Save
 
-[App preview](#app-preview) · [Features](#features) · [Run locally](#get-started) · [Architecture](#architecture) · [Privacy](#privacy-and-data)
+~~~mermaid
+flowchart TD
+    E["Enter a rupee amount"] --> P["Parse into paise"]
+    P --> V{"Valid positive amount?"}
+    V -->|No| X["Correct the entry"]
+    V -->|Yes| L["Build the next expense list"]
+    L --> W{"Local write succeeds?"}
+    W -->|Yes| R["Publish list and refresh totals"]
+    W -->|No| K["Keep the previous list"]
+~~~
 
-</div>
+The provider persists the proposed list before replacing its in-memory state. On success it reindexes entries by date, using creation time to order ties. Editing an existing ID replaces that record, so the old amount does not get counted twice. [Expense provider](lib/providers/expense_provider.dart) · [Persistence layer](lib/services/expense_storage_service.dart)
 
----
+## Follow the money
 
-## What is FinTrack?
+From the repository root, install the Flutter package dependencies and run the example with Dart. It imports the same parser and formatter used by the app.
 
-FinTrack helps people **capture daily spending, understand where their money goes, and review category-wise trends**, without requiring an account or online sync. Its UI emphasizes readable summaries, polished motion, and adaptable light and AMOLED-inspired dark themes.
+~~~sh
+flutter pub get
+dart examples/paise_total.dart 125.50 49.25
+~~~
 
-Unlike a banking app, FinTrack is a **local expense journal**. It does not connect to banks or process payments.
+~~~text
+17475 paise = ₹174.75
+~~~
+
+The two inputs contribute 12,550 and 4,925 paise. Converting back to rupees happens only for display. For larger totals, the formatter keeps the last three rupee digits together, then groups the remaining digits in pairs. [Example program](examples/paise_total.dart) · [Formatting code](lib/utils/formatters.dart) · [Currency tests](test/expense_model_test.dart)
+
+## Run on a device
+
+~~~sh
+flutter pub get
+flutter test
+flutter run
+~~~
+
+Use a Flutter SDK compatible with the [Dart constraint](pubspec.yaml). The app stores its expense records locally through shared preferences. Clearing app storage can remove the journal. [Storage behavior tests](test/expense_provider_test.dart)
 
 ## App preview
 
@@ -44,6 +64,15 @@ Unlike a banking app, FinTrack is a **local expense journal**. It does not conne
 </table>
 
 More screenshots: [Light settings](docs/screenshots/06-settings-light.png) · [Storage error state](docs/screenshots/08-error-state.png) · [Empty state](docs/screenshots/09-empty-state.png)
+
+<details>
+<summary>Full project reference, implementation notes and limitations</summary>
+
+## What is FinTrack?
+
+FinTrack helps people **capture daily spending, understand where their money goes, and review category-wise trends**, without requiring an account or online sync. Its UI emphasizes readable summaries, polished motion, and adaptable light and AMOLED-inspired dark themes.
+
+Unlike a banking app, FinTrack is a **local expense journal**. It does not connect to banks or process payments.
 
 ## Features
 
@@ -178,3 +207,5 @@ This is a suggested manual acceptance checklist, not a completed test report. Ru
 ## Engineering guide
 
 [Explore working mechanisms, architecture diagrams and acceptance criteria](ENGINEERING_GUIDE.md). The guide distinguishes documented functionality from proposed improvements and tests that still require execution.
+
+</details>

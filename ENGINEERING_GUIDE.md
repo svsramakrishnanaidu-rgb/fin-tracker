@@ -10,13 +10,13 @@ flowchart TD
  B --> C{Valid?}
  C -->|No| D[Show correction]
  C -->|Yes| E[Create or edit expense record]
- E --> F[Update Provider state]
- F --> G[Serialize to local storage]
- G --> H[Refresh dashboard and category totals]
- G --> I[Storage failure state]
+ E --> F[Build the next list]
+ F --> G{Storage write succeeds?}
+ G -->|Yes| H[Replace list and rebuild date index]
+ G -->|No| I[Keep previous entries]
 ~~~
 
-A record's identity should remain stable when edited so totals do not count an old and new entry simultaneously. A successful storage operation and an updated interface are different events. A proposed failure-handling policy should make unsaved edits obvious rather than implying permanent persistence.
+An edit replaces the record with the matching ID. The provider publishes the new list after the storage write succeeds, then sorts its index by transaction date and creation time. A failed save leaves the previous list available and clears the busy flag. [Persistence sequence](lib/providers/expense_provider.dart) · [Storage tests](test/expense_provider_test.dart)
 
 ## Integer arithmetic
 
