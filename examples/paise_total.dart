@@ -1,4 +1,6 @@
-import '../lib/utils/formatters.dart';
+import 'dart:io';
+
+import 'package:fintrack/utils/formatters.dart';
 
 void main(List<String> args) {
   final entries = args.isEmpty ? ['125.50', '49.25'] : args;
@@ -10,5 +12,5 @@ void main(List<String> args) {
     }
     totalPaise += paise;
   }
-  print('$totalPaise paise = ${formatCurrency(totalPaise)}');
+  stdout.writeln('$totalPaise paise = ${formatCurrency(totalPaise)}');
 }

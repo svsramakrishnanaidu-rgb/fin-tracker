@@ -23,9 +23,10 @@ The provider persists the proposed list before replacing its in-memory state. On
 
 ## Follow the money
 
-With the project’s Dart SDK, run the following from the repository root. The program imports the same parser and formatter used by the app.
+From the repository root, install the Flutter package dependencies and run the example with Dart. It imports the same parser and formatter used by the app.
 
 ~~~sh
+flutter pub get
 dart examples/paise_total.dart 125.50 49.25
 ~~~
 
