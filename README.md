@@ -1,6 +1,22 @@
-![An illustrated pocket ledger, coins and pencil on an indigo desk](docs/artwork/cover.webp)
-
 # FinTrack
+
+**Offline personal finance** · Dart · Flutter
+
+<table>
+<tr>
+<td width="48%" valign="top"><img src="docs/artwork/cover.webp" alt="An illustrated pocket ledger, coins and pencil on an indigo desk" width="100%"></td>
+<td width="52%" valign="top">
+<h3>Project overview</h3>
+<p>Mobile application source</p>
+<p>Inspect the screenshots and run the paise example.</p>
+<p><a href="lib/providers/expense_provider.dart">Expense provider</a> · <a href="test/expense_provider_test.dart">Persistence tests</a></p>
+<p><a href="ENGINEERING_GUIDE.md">Engineering notes</a> · <a href="https://github.com/svsramakrishnanaidu-rgb/fin-tracker/actions">Build history</a></p>
+</td></tr>
+</table>
+
+[Screenshots](#app-preview) · [Architecture](#architecture) · [Privacy](#privacy-and-data)
+
+---
 
 An offline-first Flutter expense journal for rupees. Add an expense, edit its category, and see the dashboard and monthly summaries update from the same saved records. Amounts stay in integer paise from entry to aggregation.
 
